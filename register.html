@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>一加15极限超频 — 设备绑定注册</title>
+  <style>
+    :root{--bg:#fff;--tx:#171a21;--tx2:#67727e;--line:#d8dde5;--soft:#f6f7f9;--ok:#147d43;--err:#b42318}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans SC",system-ui,sans-serif}
+    main{width:min(100%,520px);margin:0 auto;padding:26px 18px 36px}
+    header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+    h1{margin:0;font-size:26px}
+    .muted{margin-top:8px;color:var(--tx2);font-size:13px;line-height:1.6}
+    form{display:grid;gap:14px;margin-top:20px}
+    label{display:grid;gap:6px;font-size:14px;font-weight:700}
+    input{width:100%;height:46px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font-size:15px}
+    input:disabled{background:var(--soft);color:#9aa2af}
+    .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+    button{height:46px;padding:0 14px;border:1px solid #c8d0dc;border-radius:9px;background:#fff;color:var(--tx);font-size:15px;font-weight:800;cursor:pointer}
+    button.primary{background:#087a4a;color:#fff;border-color:#087a4a}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .result{display:none;margin-top:16px;border:1px solid var(--line);border-radius:9px;padding:12px;font-size:14px;line-height:1.6;word-break:break-word}
+    .result.ok{display:block;border-color:#b7dfc5;color:var(--ok);background:#f4fff7}
+    .result.err{display:block;border-color:#efc4c0;color:var(--err);background:#fff6f5}
+    .tip{margin-top:12px;padding:12px;border-radius:9px;background:#f5f8f6;color:#395246;font-size:13px;line-height:1.6}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>一加15极限超频 · 设备绑定</h1>
+    <div class="muted">请打开手机上的「一加15极限超频」App，在主页授权卡片点击「复制主板 ID」后粘贴到下方。</div>
+  </header>
+  <form id="form" autocomplete="off">
+    <label>设备主板 ID
+      <input id="id" required minlength="4" maxlength="96" placeholder="粘贴从一加15极限超频 App 复制的主板 ID">
+    </label>
+    <input id="ts" type="hidden"><input id="nonce" type="hidden"><input id="sig" type="hidden">
+    <label>QQ 号
+      <input id="qq" inputmode="numeric" required maxlength="20" placeholder="请输入您的 QQ 号">
+    </label>
+    <label>QQ 昵称
+      <input id="nickname" required maxlength="60" placeholder="请输入您的 QQ 昵称">
+    </label>
+    <div id="email-panel" hidden>
+      <label style="margin-bottom:14px">绑定邮箱
+        <input id="email-address" type="email" maxlength="254" placeholder="请输入邮箱">
+      </label>
+      <div class="row">
+        <label>邮箱 6 位验证码
+          <input id="email-code" inputmode="numeric" maxlength="6" placeholder="请输入 6 位验证码">
+        </label>
+        <button id="send-code" type="button">获取验证码</button>
+      </div>
+    </div>
+    <button id="submit" class="primary" type="submit" disabled>提交绑定</button>
+  </form>
+  <div id="result" class="result"></div>
+  <div class="tip">绑定成功后将自动跳转至官方交流群【一加15极限超频】，返回 App 点击「刷新授权」即可立即解锁全功能。</div>
+</main>
+<script src="cloud-entry.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let emailEnabled = true, emailBound = false, linkValid = false, qqGroupUrl = 'https://qm.qq.com/q/Pkptm83OMM';
+let resendTimer = null;
+
+function showRes(type, text){ $('result').className = 'result ' + type; $('result').textContent = text; }
+function clean(v){ return String(v || '').replace(/\s+/g, '').trim(); }
+
+function loadParams(){
+  const raw = location.hash.length > 1 ? location.hash.slice(1) : location.search.slice(1);
+  const p = new URLSearchParams(raw);
+  const ts = clean(p.get('ts')), nonce = clean(p.get('nonce')), sig = clean(p.get('sig'));
+  const preId = clean(p.get('id'));
+  if(raw){ try{ history.replaceState(null, '', location.pathname); }catch(_){} }
+  if(preId) $('id').value = preId;
+  $('ts').value = ts; $('nonce').value = nonce; $('sig').value = sig;
+  if(ts && nonce && sig){ linkValid = true; showRes('ok', '正在校验一次性注册链接…'); }
+  else { showRes('err', '注册链接缺少签名参数，请从赞助确认邮件或管理员处打开完整链接'); }
+}
+
+async function checkEmailStatus(){
+  if(!linkValid) return;
+  try{
+    const resp = await Op15OcCloud.request('/email/status', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ts:$('ts').value, nonce:$('nonce').value, sig:$('sig').value})
+    }, 3);
+    const data = await resp.json();
+    if(!resp.ok || !data.ok) throw new Error(data.message || ('HTTP ' + resp.status));
+    emailEnabled = !!data.enabled;
+    emailBound = !!data.emailBound;
+    if(data.qqGroupUrl) qqGroupUrl = data.qqGroupUrl;
+    $('email-panel').hidden = !emailEnabled;
+    if(emailEnabled){
+      $('email-address').type = emailBound ? 'text' : 'email';
+      $('email-address').readOnly = emailBound;
+      $('email-address').value = emailBound ? (data.emailMasked || '已绑定邮箱') : '';
+      showRes('ok', emailBound ? '注册链接有效，请点击获取邮箱验证码完成绑定' : '注册链接有效，请填写邮箱并获取验证码');
+    } else {
+      showRes('ok', '注册链接有效，请填写主板 ID 与 QQ 信息后提交');
+    }
+    $('submit').disabled = false;
+  }catch(e){
+    $('submit').disabled = true;
+    showRes('err', '链接校验失败: ' + e.message);
+  }
+}
+
+function startCountdown(sec){
+  if(resendTimer) clearInterval(resendTimer);
+  let left = Math.max(1, Number(sec || 60));
+  $('send-code').disabled = true;
+  $('send-code').textContent = left + ' 秒';
+  resendTimer = setInterval(() => {
+    left--;
+    if(left <= 0){ clearInterval(resendTimer); $('send-code').disabled = false; $('send-code').textContent = '重新获取'; }
+    else { $('send-code').textContent = left + ' 秒'; }
+  }, 1000);
+}
+
+$('send-code').onclick = async () => {
+  const email = emailBound ? '' : String($('email-address').value || '').trim().toLowerCase();
+  if(!emailBound && (!email || !$('email-address').checkValidity())){ showRes('err', '请输入有效邮箱'); return; }
+  $('send-code').disabled = true; $('send-code').textContent = '发送中…';
+  try{
+    const resp = await Op15OcCloud.request('/email/send-code', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ts:$('ts').value, nonce:$('nonce').value, sig:$('sig').value, email})
+    }, 2);
+    const data = await resp.json();
+    if(!resp.ok || !data.ok) throw new Error(data.message || '发送失败');
+    emailBound = true;
+    $('email-address').type = 'text'; $('email-address').readOnly = true;
+    $('email-address').value = data.emailMasked || email;
+    showRes('ok', data.message || '验证码已发送');
+    startCountdown(data.retryAfter || 60);
+  }catch(e){
+    $('send-code').disabled = false; $('send-code').textContent = '获取验证码';
+    showRes('err', e.message);
+  }
+};
+
+$('form').onsubmit = async ev => {
+  ev.preventDefault();
+  const payload = {
+    id: clean($('id').value),
+    qq: clean($('qq').value),
+    nickname: String($('nickname').value || '').trim(),
+    ts: $('ts').value, nonce: $('nonce').value, sig: $('sig').value,
+    emailCode: clean($('email-code').value),
+  };
+  if(emailEnabled && !/^\d{6}$/.test(payload.emailCode)){ showRes('err', '请输入 6 位邮箱验证码'); return; }
+  $('submit').disabled = true; $('submit').textContent = '提交中…';
+  try{
+    const resp = await Op15OcCloud.request('/submit', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    }, 2);
+    const data = await resp.json();
+    if(!resp.ok || !data.ok) throw new Error(data.message || '提交失败');
+    const target = data.qqGroupUrl || qqGroupUrl;
+    showRes('ok', (data.message || '提交成功') + ' — 即将跳转 QQ 群【一加15极限超频】…');
+    $('submit').textContent = '正在跳转 QQ 群…';
+    setTimeout(() => { location.assign(target); }, 950);
+  }catch(e){
+    $('submit').disabled = false; $('submit').textContent = '提交绑定';
+    showRes('err', '提交失败: ' + e.message);
+  }
+};
+
+loadParams();
+checkEmailStatus();
+</script>
+</body>
+</html>

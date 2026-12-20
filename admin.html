@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>跳转管理台…</title></head>
+<body style="font-family:system-ui,sans-serif;padding:28px;text-align:center">
+<p id="s">正在定位一加15极限超频云端管理台入口…</p>
+<script src="cloud-entry.js"></script>
+<script>
+Op15OcCloud.resolveBase(true).then(base => {
+  location.replace(base + '/admin');
+}).catch(err => {
+  document.getElementById('s').textContent = '无法连接云端管理台: ' + err.message;
+});
+</script>
+</body>
+</html>

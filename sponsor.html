@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f6f4">
+  <title>一加15极限超频 — 赞助获取授权</title>
+  <style>
+    :root{--ink:#18221d;--muted:#5e6c65;--paper:#fff;--mist:#f3f6f4;--line:#dce5df;--green:#087a4a;--green-d:#065e39;--amber:#b87612;--amber-bg:#fff6df;--danger:#b43c35}
+    *{box-sizing:border-box}body{margin:0;background:var(--mist);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans SC",sans-serif}
+    .page{width:min(100% - 28px,680px);margin:0 auto;padding:24px 0 36px}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .mark{width:42px;height:42px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 12px 36px rgba(24,48,36,.07)}
+    .sec{padding:24px}.sec + .sec{border-top:1px solid var(--line)}
+    h1{margin:0;font-size:28px;line-height:1.25}.muted{color:var(--muted);font-size:14px;line-height:1.7}
+    .price{margin-top:16px;padding:14px 16px;border-left:4px solid var(--amber);background:var(--amber-bg);border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .price strong{font-size:24px;color:#5b3d08}
+    .ann{margin-top:12px;padding:12px 14px;border-radius:8px;background:#eef6f2;color:#1b4f39;font-size:13px;line-height:1.65;white-space:pre-wrap}
+    label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+    input[type=email]{width:100%;height:46px;padding:0 12px;border:1px solid #bfd0c7;border-radius:8px;font-size:15px}
+    button.primary{width:100%;height:48px;border:0;border-radius:10px;background:var(--green);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+    button.primary:hover{background:var(--green-d)}button.primary:disabled{opacity:.6;cursor:wait}
+    button.ghost{width:100%;height:42px;margin-top:10px;border:1px solid #c6d4cc;border-radius:10px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}
+    .qrs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+    .qr-box{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;background:#fafcfb}
+    .qr-box img{width:100%;max-width:220px;aspect-ratio:1/1;object-fit:contain;border-radius:6px}
+    .pill{display:inline-block;padding:4px 10px;border-radius:99px;background:#e8f6ef;color:var(--green);font-weight:700;font-size:13px}
+    .msg{margin-top:12px;font-size:13px;color:var(--danger);min-height:20px;text-align:center}
+    .msg.ok{color:var(--green)}
+    [hidden]{display:none!important}
+    @media(max-width:520px){.qrs{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="brand">
+    <div class="mark">280</div>
+    <div>
+      <div style="font-weight:800;font-size:17px">一加15极限超频</div>
+      <div style="font-size:12px;color:var(--muted)">独立捐赠与设备授权系统（单机永久授权）</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="sec">
+      <h1>赞助获取全功能授权</h1>
+      <p class="muted" style="margin:10px 0 0">支持 9 档 1:1 真实高刷（60–280Hz）、灭屏锁档至真 AOD、零闪烁亮屏与全档位硬件色偏补偿。采用排队独占付款窗口自动核账，付款后自动发送一次性绑定链接至您的邮箱。</p>
+      <div class="price">
+        <span>一加15极限超频 · 独立赞助门槛（与 AaTempSpoof 分开计算）</span>
+        <strong id="min-yuan">¥35.00</strong>
+      </div>
+      <div id="ann" class="ann" hidden></div>
+    </div>
+
+    <div id="stage-form" class="sec">
+      <label>接收一次性绑定链接的邮箱
+        <input id="email" type="email" autocomplete="email" placeholder="建议使用 QQ 邮箱或常用邮箱" required>
+      </label>
+      <p class="muted" style="margin:6px 0 16px">一邮箱限绑定一台一加 15 主板 ID；建议提前在「一加15极限超频」App 主页复制好设备主板 ID。</p>
+      <button id="btn-start" class="primary" type="button">加入付款队列</button>
+      <div id="msg-form" class="msg"></div>
+    </div>
+
+    <div id="stage-queue" class="sec" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+        <strong style="font-size:18px" id="queue-title">正在排队中…</strong>
+        <span class="pill" id="queue-badge">waiting</span>
+      </div>
+      <p class="muted" id="queue-desc"></p>
+      <div id="ready-box" hidden>
+        <button id="btn-begin" class="primary" type="button">我已准备好，展示收款码开始付款</button>
+      </div>
+      <div id="pay-box" hidden>
+        <div class="qrs">
+          <div class="qr-box"><div style="font-weight:700;margin-bottom:8px;color:#07c160">微信扫码赞助</div><img src="sponsor-qr.png" alt="微信收款码"></div>
+          <div class="qr-box"><div style="font-weight:700;margin-bottom:8px;color:#1677ff">支付宝扫码赞助</div><img src="sponsor-alipay.jpg" alt="支付宝收款码"></div>
+        </div>
+        <p class="muted" style="text-align:center">请在倒计时结束前完成足额付款（至少 <strong id="pay-yuan">¥35.00</strong>），系统检测到账后将自动发送注册链接邮件。</p>
+      </div>
+      <div id="done-box" hidden style="padding:14px;border-radius:10px;background:#eaf8f0;color:#0a6a42;font-size:14px;line-height:1.7"></div>
+      <button id="btn-cancel" class="ghost" type="button">取消排队</button>
+      <div id="msg-queue" class="msg"></div>
+    </div>
+  </div>
+</div>
+<script src="cloud-entry.js"></script>
+<script>
+let TOKEN = localStorage.getItem('op15oc_sponsor_token') || '';
+let pollTimer = null;
+const $ = id => document.getElementById(id);
+
+async function loadConfig(){
+  try{
+    const resp = await Op15OcCloud.request('/sponsor/config', {method:'GET'}, 3);
+    const data = await resp.json();
+    if(data.ok){
+      const yuan = '¥' + ((data.minAmountCents || 3500) / 100).toFixed(2);
+      $('min-yuan').textContent = yuan;
+      $('pay-yuan').textContent = yuan;
+      if(data.announcement){ $('ann').textContent = data.announcement; $('ann').hidden = false; }
+    }
+  }catch(e){ $('msg-form').textContent = '连接云端中: ' + e.message; }
+}
+
+function showStage(inQueue){
+  $('stage-form').hidden = inQueue;
+  $('stage-queue').hidden = !inQueue;
+}
+
+function renderIntent(it){
+  const st = it.status;
+  $('queue-badge').textContent = st;
+  $('ready-box').hidden = st !== 'ready';
+  $('pay-box').hidden = !(st === 'paying' || st === 'confirming');
+  $('done-box').hidden = !(st === 'paid' || st === 'mail_sent');
+  $('btn-cancel').hidden = !['waiting','ready','paying','confirming'].includes(st);
+
+  if(st === 'waiting'){
+    $('queue-title').textContent = `排队中（前方 ${it.ahead} 人）`;
+    $('queue-desc').textContent = `绑定邮箱：${it.emailMasked}。轮到您时将有 30 秒点击「开始付款」。`;
+  } else if(st === 'ready'){
+    $('queue-title').textContent = `轮到您了！请在 ${it.secondsLeft} 秒内开始付款`;
+    $('queue-desc').textContent = `点击下方按钮后将为您锁定 90 秒独占收款窗口。`;
+  } else if(st === 'paying'){
+    $('queue-title').textContent = `请扫码付款（剩余 ${it.secondsLeft} 秒）`;
+    $('queue-desc').textContent = `正在实时监听收款通知，付款后请勿关闭页面。`;
+  } else if(st === 'confirming'){
+    $('queue-title').textContent = `正在最终核账（剩余 ${it.secondsLeft} 秒）`;
+    $('queue-desc').textContent = `如已付款请稍候片刻，系统正在等待收款通知回调。`;
+  } else if(st === 'paid' || st === 'mail_sent'){
+    $('queue-title').textContent = st === 'mail_sent' ? '收款已确认，注册链接已发送！' : '收款已确认，正在发送邮件…';
+    $('queue-desc').textContent = '';
+    $('done-box').textContent = st === 'mail_sent'
+      ? `已确认到账 ¥${((it.paidAmountCents||0)/100).toFixed(2)}！一次性设备绑定链接已发送至 ${it.emailMasked}，请查收邮件（含垃圾箱）并打开链接绑定一加 15 主板 ID。`
+      : `已确认到账 ¥${((it.paidAmountCents||0)/100).toFixed(2)}，正在发送邮件到 ${it.emailMasked}… ${it.mailError ? ('（重试中：' + it.mailError + '）') : ''}`;
+    if(st === 'mail_sent') stopPoll();
+  } else {
+    $('queue-title').textContent = '本次排队已结束';
+    $('queue-desc').textContent = it.reason || '已超时或取消，请重新发起排队。';
+    localStorage.removeItem('op15oc_sponsor_token');
+    TOKEN = '';
+    stopPoll();
+  }
+}
+
+function stopPoll(){ if(pollTimer){ clearInterval(pollTimer); pollTimer = null; } }
+async function pollStatus(){
+  if(!TOKEN) return;
+  try{
+    const resp = await Op15OcCloud.request('/sponsor/status?token=' + encodeURIComponent(TOKEN), {method:'GET'}, 2);
+    const data = await resp.json();
+    if(!resp.ok || !data.ok){
+      localStorage.removeItem('op15oc_sponsor_token'); TOKEN = ''; showStage(false); stopPoll(); return;
+    }
+    showStage(true);
+    renderIntent(data.intent);
+  }catch(e){ $('msg-queue').textContent = '同步状态中: ' + e.message; }
+}
+function startPoll(){ stopPoll(); pollStatus(); pollTimer = setInterval(pollStatus, 2500); }
+
+$('btn-start').onclick = async () => {
+  const email = ($('email').value || '').trim().toLowerCase();
+  if(!email || !$('email').checkValidity()){ $('msg-form').textContent = '请输入有效邮箱'; return; }
+  $('btn-start').disabled = true; $('msg-form').textContent = '';
+  try{
+    const resp = await Op15OcCloud.request('/sponsor/start', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email})
+    }, 3);
+    const data = await resp.json();
+    if(!resp.ok || !data.ok) throw new Error(data.message || '加入队列失败');
+    TOKEN = data.intent.token;
+    localStorage.setItem('op15oc_sponsor_token', TOKEN);
+    showStage(true); renderIntent(data.intent); startPoll();
+  }catch(e){ $('msg-form').textContent = e.message; }
+  finally{ $('btn-start').disabled = false; }
+};
+
+$('btn-begin').onclick = async () => {
+  $('btn-begin').disabled = true;
+  try{
+    const resp = await Op15OcCloud.request('/sponsor/begin', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({token: TOKEN})
+    }, 3);
+    const data = await resp.json();
+    if(!resp.ok || !data.ok) throw new Error(data.message || '操作失败');
+    renderIntent(data.intent);
+  }catch(e){ $('msg-queue').textContent = e.message; }
+  finally{ $('btn-begin').disabled = false; }
+};
+
+$('btn-cancel').onclick = async () => {
+  try{
+    await Op15OcCloud.request('/sponsor/cancel', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({token: TOKEN})
+    }, 2);
+  }catch(_){}
+  localStorage.removeItem('op15oc_sponsor_token'); TOKEN = ''; stopPoll(); showStage(false);
+};
+
+loadConfig();
+if(TOKEN) startPoll();
+</script>
+</body>
+</html>

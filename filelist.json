@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "generated": 1797783686,
+  "files": [
+    {
+      "path": ".nojekyll",
+      "size": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "admin.html",
+      "size": 592,
+      "sha256": "5ccfaca357d805ed6ab5d747aaa62d46a651726b83763ad438cd91829e3f7e37"
+    },
+    {
+      "path": "cloud-entry.js",
+      "size": 2276,
+      "sha256": "b93a1da06c9778a5ddc43e45fd95b00e4a07e59ae9a9dca1932109e0694cf76c"
+    },
+    {
+      "path": "cloud.json",
+      "size": 236,
+      "sha256": "91fc1d92bc5fd31e38fa20dd6caae4ca4c05cfe9f0d604ca720ed57e708ef720"
+    },
+    {
+      "path": "cloud.txt",
+      "size": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "donation.cache.v3",
+      "size": 37,
+      "sha256": "6b6fd392e412bb87ca3b9014dcec82fb82860699fdcd2f72b31f6bb472f62059"
+    },
+    {
+      "path": "donation.cache.v3.sig",
+      "size": 129,
+      "sha256": "b1f42b8dbe9ad32d9ab2ccdc82c495d2d2e25777b56f352f6af07b4afb2a27c7"
+    },
+    {
+      "path": "index.html",
+      "size": 1324,
+      "sha256": "9d3f5887f654a6acadc7c34a16432b28a61ec250fb3153b67e0f60b0fc752956"
+    },
+    {
+      "path": "register.html",
+      "size": 8684,
+      "sha256": "d15c89959bbb817a6532630e5c9d56e73f5970adc13458017872dcf345b3cb3e"
+    },
+    {
+      "path": "sponsor-alipay.jpg",
+      "size": 970,
+      "sha256": "a91ccea0dc60dc8f17739cc52e9744a3254a272172e8c53aa76ebf98f84f4226"
+    },
+    {
+      "path": "sponsor-qr.png",
+      "size": 973,
+      "sha256": "75e28d0531fb1eb3621a385ac2c7228f408ced77cd82dd6f6a53ca913395675e"
+    },
+    {
+      "path": "sponsor.html",
+      "size": 11185,
+      "sha256": "10aec4e3d646c88192505fcaf778011f5594adcc0c597aca5aa9cb6f86818671"
+    }
+  ]
+}
