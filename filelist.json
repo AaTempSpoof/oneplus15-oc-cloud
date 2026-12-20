@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": 1797784539,
+  "generated": 1797785547,
   "files": [
     {
       "path": ".nojekyll",
@@ -49,13 +49,13 @@
     },
     {
       "path": "sponsor-alipay.jpg",
-      "size": 970,
-      "sha256": "a91ccea0dc60dc8f17739cc52e9744a3254a272172e8c53aa76ebf98f84f4226"
+      "size": 210131,
+      "sha256": "48a220804a322591b1ff9748aeb54b5bd4e20ba6106582f897578f1f1bca5c0e"
     },
     {
       "path": "sponsor-qr.png",
-      "size": 973,
-      "sha256": "75e28d0531fb1eb3621a385ac2c7228f408ced77cd82dd6f6a53ca913395675e"
+      "size": 198952,
+      "sha256": "a0bade882ef0c7ee36e755af02bede38efa5bbbfd2201c38b8e35f36d4db00de"
     },
     {
       "path": "sponsor.html",
