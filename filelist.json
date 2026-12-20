@@ -20,19 +20,19 @@
     },
     {
       "path": "cloud.json",
-      "size": 236,
-      "mtime": 1797786499,
+      "size": 462,
+      "mtime": 1797787891,
       "domain": "main",
-      "gitSha": "dc54f7432e2e5e855d574e23193f27e33e2e3e3c",
-      "sha256": "91fc1d92bc5fd31e38fa20dd6caae4ca4c05cfe9f0d604ca720ed57e708ef720"
+      "gitSha": "408dd3e0dcc00c81c24ce4f4507df83430a2f64f",
+      "sha256": "29fac7de786d46a281db9145976e648b58148d18785eff3c974644ea2ddc22c7"
     },
     {
       "path": "cloud.txt",
-      "size": 1,
-      "mtime": 1797786499,
+      "size": 227,
+      "mtime": 1797787891,
       "domain": "main",
-      "gitSha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "gitSha": "36ceafbc1c2fd42a7eff2ba3c3c52a863f8803a8",
+      "sha256": "ba0ee6d979dd4071d12c1ab4406678f38c4697f6412721c2dd71392f420f48c9"
     },
     {
       "path": "donation.cache.v3",
