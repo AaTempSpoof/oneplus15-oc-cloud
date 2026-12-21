@@ -34,7 +34,11 @@
       <p class="sub">原生 9 档高刷超频（60 / 90 / 120 / 144 / 165 / 185 / 200 / 240 / 280 Hz）独立捐赠授权与云端服务入口。</p>
     </section>
     <section class="grid">
-      <a class="card primary" href="sponsor.html">
+      <a class="card primary" id="latest-release-card" href="./update.json">
+        <b id="latest-release-title">下载最新正式版</b>
+        <span id="latest-release-desc">正在读取最新正式版模块安装包信息…</span>
+      </a>
+      <a class="card" href="sponsor.html">
         <b>自助赞助获取授权</b>
         <span>¥35.00 独立授权，支持微信 / 支付宝付款自动识别并发送一次性注册链接。</span>
       </a>
@@ -52,9 +56,38 @@
       </a>
     </section>
     <section class="meta">
+      <div><strong>最新正式版：</strong><span id="latest-version">读取中…</span> · <a class="inline" href="./changelog.md" target="_blank" rel="noopener">查看更新日志</a></div>
       <div><strong>固定云端网关：</strong>https://op15oc.aatempspoof.top</div>
       <div><strong>独立授权策略：</strong>公开仓库仅分发 Ed25519 签名哈希策略，不含任何明文设备标识；授权与 AaTempSpoof 完全独立。</div>
     </section>
   </main>
+  <script>
+    (function () {
+      const card = document.getElementById('latest-release-card');
+      const title = document.getElementById('latest-release-title');
+      const desc = document.getElementById('latest-release-desc');
+      const verEl = document.getElementById('latest-version');
+      function humanSize(bytes) {
+        if (!bytes || bytes <= 0) return '';
+        if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        return (bytes / 1024).toFixed(1) + ' KB';
+      }
+      fetch('./update.json?_t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.version) return;
+          const url = d.apkUrl || d.zipUrl || './update.json';
+          const sizeTxt = humanSize(d.size);
+          card.href = url;
+          card.setAttribute('download', d.fileName || '');
+          title.textContent = '下载正式版 ' + d.version;
+          desc.textContent = (d.fileName || '一加15极限超频正式版安装包') + (sizeTxt ? ' · ' + sizeTxt : '') + '（支持应用内自动检测更新）';
+          verEl.textContent = d.version + ' 正式版' + (sizeTxt ? '（' + sizeTxt + '）' : '');
+        })
+        .catch(function () {
+          verEl.textContent = '请稍后刷新重试';
+        });
+    })();
+  </script>
 </body>
 </html>

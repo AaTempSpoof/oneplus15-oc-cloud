@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": 1797848121,
+  "generated": 1797851319,
   "files": [
     {
       "path": "admin.html",
@@ -9,6 +9,14 @@
       "domain": "main",
       "gitSha": "bf82ee68fbc5d46c633343d69197e055c951381e",
       "sha256": "90b8efcffb68df8999b078527391adfee370ce56fc64a8f08a8fdc1d63c34ea6"
+    },
+    {
+      "path": "changelog.md",
+      "size": 1250,
+      "mtime": 1797851319,
+      "domain": "main",
+      "gitSha": "e74e3cb65004fbe86c4b3c5e71fdb3dd26d0e291",
+      "sha256": "0827130fc6ae27c5ef44e0db11c778aaf89377019c4eda5a50c5e1fee22f8d59"
     },
     {
       "path": "cloud-entry.js",
@@ -52,11 +60,11 @@
     },
     {
       "path": "index.html",
-      "size": 3459,
-      "mtime": 1797786499,
+      "size": 5265,
+      "mtime": 1797851319,
       "domain": "main",
-      "gitSha": "cdefa598d657236a3549d2004d1f85c5b883160d",
-      "sha256": "17420685999c7032e9b5f7403c154d238fb4b243a62d2ad6db726e868fa3e483"
+      "gitSha": "be1aca624bd486aa907aa1fbf7c86ffdc49638dc",
+      "sha256": "c50686158b304f1c4db0b6a2e88bd2d0ccf847b1a72cf354a664e184a352f4f4"
     },
     {
       "path": "register.html",
@@ -97,6 +105,22 @@
       "domain": "main",
       "gitSha": "5dd00b3d409a51a77320a3e1f50940a10f8246a2",
       "sha256": "ed6881e119fbc0ab992596753b9e523fbcca4678aa6ec5eb6682976d9e938f29"
+    },
+    {
+      "path": "update.json",
+      "size": 557,
+      "mtime": 1797851319,
+      "domain": "main",
+      "gitSha": "50ada4c71a58f51497a9a893e33cde46fdc6ab9f",
+      "sha256": "d7dd6db53bfd0e8fe82209e0dc6a1fd7608ea19817407c7e2ce1ec41eb3bbcc4"
+    },
+    {
+      "path": "一加15极限超频_v1.7.apk",
+      "size": 2146004,
+      "mtime": 1797851319,
+      "domain": "main",
+      "gitSha": "70a404fc74b321bb00ffc81aaf67b948d2603f92",
+      "sha256": "a25e07effd9320a98db9665cd1b61212369f09465f2fd1f9ce35c99b35c3d854"
     },
     {
       "path": "黑名单.md",
