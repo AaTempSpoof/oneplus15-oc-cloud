@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": 1798174126,
+  "generated": 1798178660,
   "files": [
     {
       "path": "admin.html",
@@ -12,11 +12,11 @@
     },
     {
       "path": "changelog.md",
-      "size": 3861,
-      "mtime": 1798156478,
+      "size": 3538,
+      "mtime": 1798178660,
       "domain": "main",
-      "gitSha": "5231ece4ad6b1c68cdeae3638584cbb1531ea6ee",
-      "sha256": "5519f5b1e898d4c55fd258f9e5987f9171773e44a6bcdb1e2e666fc63696cbe9"
+      "gitSha": "5d0d1f9b6f0250a650bb9a583e3feaa3f5409d0c",
+      "sha256": "d3cfb13a759ea21bf0dde474981235c6605733de6da875861e841a7110fa5d35"
     },
     {
       "path": "cloud-entry.js",
