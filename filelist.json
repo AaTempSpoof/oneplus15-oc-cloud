@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": 1798522809,
+  "generated": 1798524476,
   "files": [
     {
       "path": "admin.html",
@@ -44,19 +44,19 @@
     },
     {
       "path": "donation.cache.v3",
-      "size": 4378,
-      "mtime": 1798522809,
+      "size": 4416,
+      "mtime": 1798524476,
       "domain": "main",
-      "gitSha": "8a9336cbe8edb5f1d4ce03782d56f0972c6c5b6a",
-      "sha256": "fdfbcd2056526906d4563366ee12afc2ae8bb7cd7ee0335f9fba493a1fc03166"
+      "gitSha": "d533898c89c20c9c41f72bec62ee9a2146c5eef6",
+      "sha256": "227d5f57f51f0e653dcb30d274f58f6450ccde12f519c097025e57d594e153e7"
     },
     {
       "path": "donation.cache.v3.sig",
       "size": 129,
-      "mtime": 1798522809,
+      "mtime": 1798524476,
       "domain": "main",
-      "gitSha": "c3db65d57862c702ef3d7f7b4c2ac957dc6c4cc3",
-      "sha256": "47d85099a2e50adef576bf36a297056f39821115684b34649f4d4f410d5f4e82"
+      "gitSha": "d7919b16dcded8cdad9a4eb11d6606d62cf958c9",
+      "sha256": "a7f63383dcc41af05b4774ce494f3cb465b5df3512829bf70293c9718f5457f7"
     },
     {
       "path": "index.html",
