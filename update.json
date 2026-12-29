@@ -1,11 +1,11 @@
 {
   "channel": "stable",
-  "version": "v3.0",
-  "versionCode": 30000,
-  "fileName": "极限超频_v3.0.apk",
-  "apkUrl": "https://aatempspoof.github.io/oneplus15-oc-cloud/%E6%9E%81%E9%99%90%E8%B6%85%E9%A2%91_v3.0.apk",
-  "zipUrl": "https://aatempspoof.github.io/oneplus15-oc-cloud/%E6%9E%81%E9%99%90%E8%B6%85%E9%A2%91_v3.0.apk",
+  "version": "v3.2.2",
+  "versionCode": 30202,
+  "fileName": "极限超频_v3.2.2.apk",
+  "apkUrl": "https://aatempspoof.github.io/oneplus15-oc-cloud/%E6%9E%81%E9%99%90%E8%B6%85%E9%A2%91_v3.2.2.apk",
+  "zipUrl": "https://aatempspoof.github.io/oneplus15-oc-cloud/%E6%9E%81%E9%99%90%E8%B6%85%E9%A2%91_v3.2.2.apk",
   "changelog": "https://aatempspoof.github.io/oneplus15-oc-cloud/changelog.md",
-  "size": 2615055,
-  "sha256": "c16f6ed0bcde7f1250e6533c31b98e4091f4a13f69f3a3617ac26c0aa9863624"
+  "size": 2745703,
+  "sha256": "1011aef97e5573aca9c9dc02dfe6338fc7dfef45824c41518a97eb7d99b1cafd"
 }
