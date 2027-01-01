@@ -1,3 +1,21 @@
+# 极限超频 v3.14 正式版更新日志
+
+> 本次正式版内置运行时升级至 **v5.42 (101)**，新增第 14 款适配机型 **真我 GT7 Pro（RMX5010 / SM8750 / 三星 Eco² OLED Plus AB849_P_1_A0022，9 档 60–255 Hz）**，并同步通用根治双 `120 Hz` 原生模式面板的 `sfModeId` 映射错位问题；现已完整覆盖 **14 款旗舰机型**。
+
+## 新增机型：真我 GT7 Pro（RMX5010 / SM8750 / 三星 AB849 LTPO）
+
+- **9 档 1:1 原生模式（`60–255 Hz`）**：支持 `60 / 120 / 144 / 165 / 180 / 200 / 220 / 240 / 255 Hz` 双分辨率全覆盖（`1264×2780` & `1080×2376` 共 20 个 SF 模式），已完成免重启热加载与 `4.88s` Tier-1 早期冷启双通 11/11 全链路实机验收。
+- **纯净 4 级 VCO + 满轨冻结 FLL（`gt7p_oc_limit.ko v1.0.0` + `op15_gate v3.15` / `gt7pd`）**：`144 / 165 Hz` 走纯 `E2` FLL 跟踪零 VCO 过驱；`180–255 Hz` 采用先上线新 `bitclk` 再 `220 ms` 满轨播种冻结 `E2` + 4 级纯净 `D1` VCO（跨档零等待直切，保留原厂 `D1[3B]=0x04` 安全裕量，`05=00 / 0A=9c / 0F=c0`）。
+- **完整旗舰体验对标**：三星 `AB849` AOD LP1 原子注入 10 条原厂时钟还原指令（`lp1=21`）、内核级 ADFR 无损禁用 LTPO、双库动态 OTA 解锁（`libsdmextension.so` + `libdisplayskuutils.so 480 Hz`）、`Scene 1035` 后门锁自动自愈、以及基于 `/proc/cmdline (AB849 / prjname=24600)` 与 `/proc/oplusVersion/prjName` 的防伪装双向隔离（免疫 `ro.boot.prjname=24851` 伪装）。
+- *说明：真我 GT7 Pro 硬件级 10-bit RAW 自动色彩校准待后续双机贴屏闭环补齐。*
+
+## 通用修复与优化
+
+- **根治双 `120 Hz (SA+OA)` 面板 `sfModeId` 错位 `Invalid policy`**：在 `SpecsLockPolicy` / `SystemServerRefreshController` 实时同步 `LocalDisplayDevice.mSfDisplayModes`（兜底 `SurfaceControl.getDynamicDisplayInfo`），解决 DMS 去重后 `modeId - 1` 偏移导致切档失败的问题。
+- **补齐系统设置单应用刷新率页全多机型档位候选**（`SettingsRefreshRateHook`）。
+
+---
+
 # 极限超频 v3.13.1 正式版更新日志
 
 > 本次正式版内置运行时升级至 **v5.39 (98)**，集中整合近期已完成全链路实机验收的三大核心升级：新增第 13 款机型 **一加 Ace 7 Pro（PMS110，13 档 60–360 Hz）**，为 **一加 Ace 6（PLQ110）** 与 **红米 K80 Pro（miro，升级 11 档含 185 Hz）** 落地全亮度 10-bit 硬件自动色彩校准，并根治全机型升级时的跨进程载荷解包竞态；现已完整覆盖 **13 款旗舰机型**，四款旗舰同步实现全亮度硬件自动校色。
