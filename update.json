@@ -8,6 +8,6 @@
   "changelog": "https://aatempspoof.github.io/oneplus15-oc-cloud/changelog.md",
   "size": 1976423,
   "sha256": "a1aaad236855098e6c48cfee6acce405d7cfe02b4dc047f28a93b2a6b4808f05",
-  "minVersionCode": 40100,
-  "forceUpdate": false
+  "minVersionCode": 40200,
+  "forceUpdate": true
 }
