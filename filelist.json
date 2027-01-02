@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": 1798915266,
+  "generated": 1798915283,
   "files": [
     {
       "path": "admin.html",
@@ -121,14 +121,6 @@
       "domain": "main",
       "gitSha": "225d2cb13bf240a2406b5242cc815f71a307a178",
       "sha256": "c1647a06a64ff1a87fabe7696e1543d0138fb9614e6364d4da5a6c50f1dd88ad"
-    },
-    {
-      "path": "极限超频_v4.4.apk",
-      "size": 1982819,
-      "mtime": 1798906421,
-      "domain": "main",
-      "gitSha": "14d7ebbafe2618367eceba0ab558b35d76223b40",
-      "sha256": "60b431979a9ddc1377e9d7a8a2bdef7028eb9049f28a44530fa1f5dda67be6cd"
     },
     {
       "path": "黑名单.md",
