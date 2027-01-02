@@ -9,5 +9,5 @@
   "size": 1982819,
   "sha256": "60b431979a9ddc1377e9d7a8a2bdef7028eb9049f28a44530fa1f5dda67be6cd",
   "minVersionCode": 40200,
-  "forceUpdate": true
+  "forceUpdate": false
 }
