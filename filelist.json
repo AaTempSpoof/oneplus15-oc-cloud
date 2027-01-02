@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": 1798858548,
+  "generated": 1798861326,
   "files": [
     {
       "path": "admin.html",
@@ -12,11 +12,11 @@
     },
     {
       "path": "changelog.md",
-      "size": 8208,
-      "mtime": 1798819724,
+      "size": 12519,
+      "mtime": 1798861326,
       "domain": "main",
-      "gitSha": "7e5254b63f625d6c72296b737cc91076750fdf28",
-      "sha256": "5e70c8b513e8f9c7606d32fe560824fe8a861c2e6b57c2bb79b452aa01773479"
+      "gitSha": "c5abd14b016b28ea2f2a1bf371709efc899b1f0b",
+      "sha256": "c109da0d57312db8af39b7abe97a92a8087ce62e34d23bbcb64c00349f50e302"
     },
     {
       "path": "cloud-entry.js",
@@ -108,11 +108,11 @@
     },
     {
       "path": "update.json",
-      "size": 521,
-      "mtime": 1798819724,
+      "size": 513,
+      "mtime": 1798861326,
       "domain": "main",
-      "gitSha": "73fd8f6b8bc9c4ca594dbc3cedcf1ff96a65630c",
-      "sha256": "59df60bf31434080e1e143bfceda0c8dd0b18fb05dfd58097f44dc2b8f9ee32e"
+      "gitSha": "6d7222abfd05e9cbec10906f0f99ca09df3fe8c9",
+      "sha256": "67080c232bfb8208f83062221fad467fd967342af40623559bf1548ad085cb4a"
     },
     {
       "path": "一加15极限超频_v1.7.apk",
@@ -249,6 +249,14 @@
       "domain": "main",
       "gitSha": "018e4d0983c137dc53c9541b7b69046763f1a1b6",
       "sha256": "571aeb08c7e6aee20d634e5a22aa8cd7c09b7917b4e4cfda49a754ed98df8c21"
+    },
+    {
+      "path": "极限超频_v3.16.apk",
+      "size": 4760387,
+      "mtime": 1798861326,
+      "domain": "main",
+      "gitSha": "bab4c3945e60593eeff6a705d27d3a32fe27441c",
+      "sha256": "c64886871122c408b8ad7b3e87bd009c5d76578820061db5e1f591b944f7881d"
     },
     {
       "path": "极限超频_v3.2.2.apk",
