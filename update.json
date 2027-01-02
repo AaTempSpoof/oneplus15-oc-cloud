@@ -7,5 +7,7 @@
   "zipUrl": "https://aatempspoof.github.io/oneplus15-oc-cloud/%E6%9E%81%E9%99%90%E8%B6%85%E9%A2%91_v4.1.apk",
   "changelog": "https://aatempspoof.github.io/oneplus15-oc-cloud/changelog.md",
   "size": 1967187,
-  "sha256": "3408320dfdaf4991221fbeec2a8a3e6047125aa515750fc9c44044927e1914ee"
+  "sha256": "3408320dfdaf4991221fbeec2a8a3e6047125aa515750fc9c44044927e1914ee",
+  "minVersionCode": 40100,
+  "forceUpdate": false
 }

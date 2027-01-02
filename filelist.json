@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": 1798880642,
+  "generated": 1798880670,
   "files": [
     {
       "path": "admin.html",
@@ -108,11 +108,11 @@
     },
     {
       "path": "update.json",
-      "size": 509,
-      "mtime": 1798880642,
+      "size": 560,
+      "mtime": 1798880670,
       "domain": "main",
-      "gitSha": "d52ad49bd50b890e1d0ec9e912267cfe2a704e71",
-      "sha256": "29cb5684cb55c219d1cde9615c529d035d629cbf1dee7a917edd40f115972589"
+      "gitSha": "d6f1709a937e83a117a4f56414092d05a1c89a34",
+      "sha256": "e624bc7a8410463cba30c1faa64bfd5dea078a104214606f6e57db254337b8f5"
     },
     {
       "path": "一加15极限超频_v1.7.apk",
